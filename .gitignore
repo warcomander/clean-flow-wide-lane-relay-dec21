@@ -1,0 +1,5 @@
+transcripts.tar.gz
+*.err
+muse-usage.jsonl
+worker-task-prompt.md
+submission_receipt.md
