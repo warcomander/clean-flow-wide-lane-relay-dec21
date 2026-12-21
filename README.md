@@ -30,9 +30,8 @@ node main.ts
 
 The vendored SDK shim in `vendor/makefun-bot.ts` streams
 hello/batch/orders/slot events; every trading decision lives in
-`strategy.ts`. `tools/` holds the local dev-window backtest and
-robustness sweep used to select the shipped parameters; the bot
-never imports them.
+`strategy.ts`. Parameter selection used a local dev-window backtest and
+robustness sweep kept outside the shipped entry.
 
 ---
 

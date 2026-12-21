@@ -1,0 +1,224 @@
+{
+  "competition": "u-bryanphan-pump-fun-6h-paper-sprint-dec-21-e01d521a",
+  "phase": "dev",
+  "kit": "/home/hatch/workspace/pumpfun-dec21-kit/unpacked/u-bryanphan-pump-fun-6h-paper-sprint-dec-21-e01d521a-kit",
+  "repo": "/home/hatch/workspace/make-fun-pumpfun-6h-dec21-e01d521a",
+  "commit": "481e1a73e2bb916682f32274a823e00d90bdf7eb",
+  "source": "commit",
+  "source_bundle": true,
+  "received_at": "2026-12-21T00:52:24.532Z",
+  "transcripts": "/home/hatch/workspace/make-fun-pumpfun-6h-dec21-e01d521a/transcripts.tar.gz",
+  "env_file": null,
+  "checks": [
+    {
+      "check": "competition_open",
+      "phase": "intake",
+      "title": "Competition is not taking entries",
+      "status": "pass",
+      "reason": "now (2026-12-21T00:52:24.532Z) is between the opening, 2026-12-21T00:10:37.000Z, and the entry deadline, 2026-12-21T16:15:00.000Z; the site also checks the competition is open when you submit",
+      "fix": null
+    },
+    {
+      "check": "snapshot",
+      "phase": "local",
+      "title": "Repository within the intake caps",
+      "status": "pass",
+      "reason": "10 files, 77,601 bytes at 481e1a73e2bb916682f32274a823e00d90bdf7eb: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)",
+      "fix": null
+    },
+    {
+      "check": "license_osi",
+      "phase": "intake",
+      "title": "No OSI-approved license",
+      "status": "pass",
+      "reason": "LICENSE declares SPDX-License-Identifier: MIT, OSI-approved",
+      "fix": null
+    },
+    {
+      "check": "entrypoint",
+      "phase": "local",
+      "title": "Entrypoint at the root",
+      "status": "pass",
+      "reason": "main.ts at the root selects node22, which u-bryanphan-pump-fun-6h-paper-sprint-dec-21-e01d521a accepts",
+      "fix": null
+    },
+    {
+      "check": "strategy_note",
+      "phase": "local",
+      "title": "Strategy note at the root",
+      "status": "skip",
+      "reason": "u-bryanphan-pump-fun-6h-paper-sprint-dec-21-e01d521a does not ask for a strategy note",
+      "fix": null
+    },
+    {
+      "check": "repo_created_after_open",
+      "phase": "intake",
+      "title": "Repository predates the competition",
+      "status": "pass",
+      "reason": "its history begins at the beacon root fabfbb2fdf4d64d2318132c3d2a5f3b8e0d7bbc4: drand round 35003441, emitted 2026-12-21T00:41:27.000Z, at or after the opening (2026-12-21T00:10:37.000Z)",
+      "fix": null
+    },
+    {
+      "check": "repo_readme",
+      "phase": "intake",
+      "title": "README with make.fun badges",
+      "status": "skip",
+      "reason": "a source bundle has no GitHub repository to show a README: submit --source uploads its history",
+      "fix": null
+    },
+    {
+      "check": "committed_secret",
+      "phase": "intake",
+      "title": "Entry's history holds a submitted secret",
+      "status": "skip",
+      "reason": "no --dotenv given, so no secret value to look for here: when you submit, the site reads the entry's whole history for every form of each secret you pushed for u-bryanphan-pump-fun-6h-paper-sprint-dec-21-e01d521a (makefun secrets push); pass --dotenv <the .env you push> to look for them here first",
+      "fix": null
+    },
+    {
+      "check": "transcripts_present",
+      "phase": "transcripts",
+      "title": "No transcripts parsed",
+      "status": "pass",
+      "reason": "2 agent sessions parsed (2 muse-app)",
+      "fix": null
+    },
+    {
+      "check": "transcripts_recorded",
+      "phase": "transcripts",
+      "title": "Sessions handed over, not recorded",
+      "status": "pass",
+      "reason": "every session is a log a harness recorded or a file exported from its record (2 sessions)",
+      "fix": null
+    },
+    {
+      "check": "thinking_wellformed",
+      "phase": "transcripts",
+      "title": "Transcripts are malformed or name no harness",
+      "status": "pass",
+      "reason": "2 sessions, 112 messages: every timestamp present and in order, 53 tool results each answering its own earlier call; 1 tool call without a result (a hosted tool, or still running when the transcripts were taken)",
+      "fix": null
+    },
+    {
+      "check": "thinking_in_window",
+      "phase": "transcripts",
+      "title": "Transcript activity outside the window",
+      "status": "pass",
+      "reason": "all 113 timestamps lie between the opening at 2026-12-21T00:10:37.000Z and the receipt at 2026-12-21T00:52:24.532Z",
+      "fix": null
+    },
+    {
+      "check": "thinking_committed",
+      "phase": "transcripts",
+      "title": "Transcripts differ from the signed entry",
+      "status": "skip",
+      "reason": "the entry is not signed: no entry message commits its transcripts; where the prizes are escrowed, submit --keypair signs the entry message over exactly the transcripts it uploads, and the site checks it at submission",
+      "fix": null
+    },
+    {
+      "check": "thinking_reproduces",
+      "phase": "transcripts",
+      "title": "Transcripts do not account for the code",
+      "status": "fail",
+      "reason": "the transcripts account for 53 of 869 counted lines (6.0%: 53 authored, 0 pasted), under the 30% required",
+      "fix": "The sessions must show the code being written: at least 30% of the counted lines, the entrypoint included, must trace to them (files with no agent evidence: .gitignore). Every file the commit holds is counted, data as much as code (a .json or .csv file, a data file a script wrote), a copy of the competition's own input data too; left out are lockfiles, license files, symlinks, tool caches (the CLI's .makefun/ among them) and a file make.fun ships for you to vendor kept unchanged under vendor/; so commit no copy of the input data your program reads from the path the rules give. If the sessions that wrote those files exist, bundle them too, from the top-level agent: bundle finds the sessions run in the repository, so name one run from outside it with bundle --session <file>; its writes to the repository count all the same. If a session that wrote those files began before the competition opened, the code it wrote never counts as the build's work, and naming that session with bundle --session <file> gets the entry rejected (thinking_in_window): have a session begun at or after the opening (the helper agent's, where a chat begun before the opening started it) write that code again, and name that session with --session, never the one begun before the opening. If no such session exists, have the agent write those files again in a session you upload: code written outside a session cannot be accounted for. What to do now: (1) see which files fall short before you send anything: node cli/makefun.mjs check --repo <your repository> --transcripts <bundle.tar.gz>, run from inside the unpacked kit, runs this check on this machine over the bundle you would upload and prints the share and this fix with the files named, and node cli/makefun.mjs bundle --dry-run lists the sessions bundle takes. (2) In a session bundle takes, have the agent write the code of those files itself, each change a write or edit tool call of its own, and commit the files as it left them: a line counts as the agent's writing where a write or edit in an uploaded session is the first place it appears, so a line a tool result showed before the agent wrote it (a file it printed or read first) does not, and a line no uploaded session shows counts as absent. (3) Bundle again and run check again until this check passes. Then submit again before 2026-12-21T16:15:00.000Z."
+    },
+    {
+      "check": "thinking_on_task",
+      "phase": "transcripts",
+      "title": "Transcripts are off task",
+      "status": "pass",
+      "reason": "4 of the 4 task terms appear (hello, batch, orders and slot); at least 3 required",
+      "fix": null
+    },
+    {
+      "check": "thinking_turns",
+      "phase": "transcripts",
+      "title": "Too few assistant turns with text or thinking",
+      "status": "pass",
+      "reason": "40 assistant turns with text or thinking, at least 5 required",
+      "fix": null
+    },
+    {
+      "check": "thinking_priced",
+      "phase": "transcripts",
+      "title": "Usage records missing or impossible",
+      "status": "pass",
+      "reason": "1 usage record, each priced to a known model",
+      "fix": null
+    },
+    {
+      "check": "thinking_revised",
+      "phase": "transcripts",
+      "title": "No file revised across assistant messages",
+      "status": "pass",
+      "reason": "strategy.ts takes its final content from 2 messages that write or edit it (the entrypoint main.ts from 1), at least 2 required",
+      "fix": null
+    },
+    {
+      "check": "thinking_fresh",
+      "phase": "transcripts",
+      "title": "Transcripts predate their anchor",
+      "status": "pass",
+      "reason": "all 53 credited lines come from sessions that show the anchor line (makefun anchor fabfbb2fdf4d64d2318132c3d2a5f3b8e0d7bbc4 round 35003441) before their first counted write, every one required; no git commit output after the quote witnesses it",
+      "fix": null
+    },
+    {
+      "check": "transcripts_run_record",
+      "phase": "transcripts",
+      "title": "Run record missing or contradicted",
+      "status": "pass",
+      "reason": "the run record matches the upload: a scheduled prompt, the agent facts, a system prompt uploaded, instruction files collected (3), no MCP server listed and every one the sessions used among them",
+      "fix": null
+    },
+    {
+      "check": "thinking_own_work",
+      "phase": "transcripts",
+      "title": "Deliverable copied, not built",
+      "status": "pass",
+      "reason": "53 of the deliverable's 869 counted lines are the agent's own writing; 0 sit in runs from another entry's files and 0 in runs from downloads, under the bar",
+      "fix": null
+    },
+    {
+      "check": "repo_public",
+      "phase": "intake",
+      "title": "Repository is not public",
+      "status": "skip",
+      "reason": "a source bundle entry (its history begins at a beacon root) has no GitHub repository to make public: submit --source uploads its history",
+      "fix": null
+    },
+    {
+      "check": "repo_owner",
+      "phase": "intake",
+      "title": "Repository is not proven yours",
+      "status": "submission",
+      "reason": "the wallet the anchor names, 5CgezsmKWug97Yq2AjL8dgafb6fHDG2b7Cf2j2sbZNyv, must be one of the entry wallets of the account that submits it (a wallet linked to it, or a connected agent's wallet)",
+      "fix": "Add the wallet your anchor commit's .makefun/freshness.json names (5CgezsmKWug97Yq2AjL8dgafb6fHDG2b7Cf2j2sbZNyv) to your account by its own signature (node cli/makefun.mjs wallet add --keypair <its keypair file>, run from inside the unpacked kit; or POST /api/me/wallets, signed by that wallet), then submit the same commit again before 2026-12-21T16:15:00.000Z. Without that wallet's keypair, start a new repository of your own with (cd <your repository> && node <the unpacked kit>/cli/makefun.mjs init --license MIT --keypair <your keypair file>), <your keypair file> the keypair of a wallet on your account (its first commit, the drand anchor, names that wallet), commit your work on top of it, and submit it before 2026-12-21T16:15:00.000Z."
+    },
+    {
+      "check": "source_bundle",
+      "phase": "intake",
+      "title": "Source bundle is not a usable git bundle",
+      "status": "submission",
+      "reason": "submit --source bundles the history at the commit (git bundle create <file> refs/heads/submission) and the site reads the upload",
+      "fix": "Bundle the repository's whole history at the commit you enter (node cli/makefun.mjs submit --source <your repository>, run from inside the unpacked kit, bundles, signs and uploads it; by hand: git bundle create <file> refs/heads/submission, with no revision range and no --version=3), then submit it before 2026-12-21T16:15:00.000Z."
+    },
+    {
+      "check": "duplicate_snapshot",
+      "phase": "intake",
+      "title": "Same files as an earlier entry",
+      "status": "submission",
+      "reason": "the files must differ from every other account's earlier entry: an unchanged starter or baseline is refused once someone has entered it",
+      "fix": "Submit your own work: an entry's files must differ from every other account's earlier entry's. Submit it before 2026-12-21T16:15:00.000Z."
+    }
+  ],
+  "failed": [
+    "thinking_reproduces"
+  ],
+  "feedback": "Something here wrong, unclear or missing? Tell us, it is welcome: makefun feedback --operation \"check thinking_reproduces\" --kind confusing --summary \"<one line>\" --stdin",
+  "notes": [
+    "/home/hatch/workspace/make-fun-pumpfun-6h-dec21-e01d521a has uncommitted changes, which are not checked (the site takes the commit; --worktree checks the files as they are)",
+    "gitleaks is not installed: the transcripts were redacted with the built-in rules only (the site also runs gitleaks; a secret only gitleaks finds could change authorship)",
+    "grading is grade-local's, not check's: it runs the entry twice as the server does and prints the score, the guardrails and whether it could take a prize (RULES.txt, Grade locally)"
+  ],
+  "ok": false
+}
